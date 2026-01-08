@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách nhân viên</title>
+</head>
+<body>
+<h1>Danh sách nhân viên</h1>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Lương</th>
+        <th>Email</th>
+        <th>Chức vụ</th>
+        <th>Hành động</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="emp : ${employees}">
+        <td th:text="${emp.id}"></td>
+        <td th:text="${emp.name}"></td>
+        <td th:text="${emp.salary}"></td>
+        <td th:text="${emp.email}"></td>
+        <td th:text="${emp.position}"></td>
+        <td>
+            <a th:href="@{'/employees/edit/' + ${emp.id}}">Sửa</a> |
+            <a th:href="@{'/employees/delete/' + ${emp.id}}"
+               onclick="return confirm('Bạn có chắc muốn xóa không?');">Xóa</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p>
+    <a th:href="@{/employees/new}">+ Thêm nhân viên mới</a>
+</p>
+</body>
+</html>
